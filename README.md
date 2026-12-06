@@ -1,47 +1,67 @@
-# Praktikum 8 - Laravel (E-Commerce)
+# Praktikum 9 - CRUD Kategori dan Produk (Laravel)
 
-Project ini dibuat untuk memenuhi tugas **Praktikum 8** menggunakan framework **Laravel**. Project ini merupakan dasar (fondasi) aplikasi e-commerce. 
+Aplikasi sederhana untuk mengelola data **kategori** dan **produk** menggunakan Laravel 13, sebagai tugas praktikum mata kuliah Pemrograman Full Stack (PFS).
 
 ## Identitas
+- **Nama:** Yuli Andriani
+- **NIM:** 2511501042
+- **Mata Kuliah:** PFS
+- **Semester:** 3
 
-- **Nama** :  Yuli Andriani
-- **NIM** : 2511501042
-- **Mata Kuliah** : pemrogramman Fullstack
+## Fitur
+- CRUD kategori (tambah, lihat, ubah, hapus)
+- CRUD produk beserta kategorinya
+- Relasi one-to-many antara kategori dan produk
+- Eager loading untuk menghindari masalah N+1 query
+- Tampilan berbasis Blade dan Bootstrap
 
-## Teknologi yang Digunakan
+## Teknologi
+- Laravel 13
+- PHP 8.3 atau lebih baru
+- MySQL (Laragon)
+- Bootstrap 5
 
-- PHP
-- Laravel
-- Composer
-- Node.js & NPM (Vite)
-- MySQL (via Laragon)
-- Git & GitHub
+## Cara Menjalankan
+1. Clone repository
+   ```bash
+   git clone https://github.com/username/nama-repo.git
+   cd nama-repo
+   ```
+2. Install dependency
+   ```bash
+   composer install
+   ```
+3. Salin file environment dan generate key
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Atur koneksi database di file `.env`
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=ecommerce
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+5. Jalankan migrasi
+   ```bash
+   php artisan migrate
+   ```
+6. Jalankan server
+   ```bash
+   php artisan serve
+   ```
+7. Buka di browser:
+   - `http://127.0.0.1:8000/categories` untuk daftar kategori
+   - `http://127.0.0.1:8000/products` untuk daftar produk
 
-## Kebutuhan Sistem
-
-Pastikan sudah terpasang:
-
-- PHP 8.2 atau lebih baru
-- Composer
-- Node.js & NPM
-- MySQL
-- Laragon 
-
-## Struktur Folder Utama
-
-| Folder | Keterangan |
+## Struktur Utama
+| Bagian | Lokasi |
 |---|---|
-| `app/` | Berisi Model, Controller, dan Provider |
-| `bootstrap/` | File untuk inisialisasi framework |
-| `config/` | File konfigurasi aplikasi |
-| `database/` | Migration, factory, dan seeder |
-| `public/` | Entry point aplikasi dan aset publik |
-| `resources/` | View (Blade), CSS, dan JavaScript |
-| `routes/` | Definisi route aplikasi |
-| `storage/` | File log, cache, dan upload |
-| `tests/` | Pengujian aplikasi |
-
-## Catatan
-
-- File `.env`, folder `vendor/`, dan `node_modules/` tidak disertakan di repository ini (sengaja di-ignore oleh Git). Gunakan langkah instalasi di atas untuk menyiapkannya.
-
+| Model | `app/Models/Category.php`, `app/Models/Product.php` |
+| Migration | `database/migrations/` |
+| Controller | `app/Http/Controllers/` |
+| Route | `routes/web.php` |
+| View | `resources/views/categories/`, `resources/views/products/` |
